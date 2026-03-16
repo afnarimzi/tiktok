@@ -127,6 +127,40 @@ def log_export_event(export_type: str, rows_exported: int, user_id: int = None):
         }
     )
 
+def log_audit_event(action: str, user_id: int = None, resource: str = None,
+                   ip_address: str = None, status: str = "success"):
+    """Log audit events to database and file"""
+    from database import SessionLocal
+    from models import AuditLog
+    
+    try:
+        # Log to file first
+        logger.info(
+            f"Audit Event: {action}",
+            extra={
+                "action": f"audit_{action}",
+                "user_id": user_id,
+                "ip_address": ip_address,
+                "status": status
+            }
+        )
+        
+        # Log to database
+        db = SessionLocal()
+        audit_log = AuditLog(
+            user_id=user_id,
+            action=action,
+            resource=resource,
+            ip_address=ip_address,
+            status=status
+        )
+        db.add(audit_log)
+        db.commit()
+        db.close()
+        
+    except Exception as e:
+        logger.error(f"Failed to log audit event: {e}")
+
 if __name__ == "__main__":
     # Test logging
     logger.info("Logger setup complete")
@@ -134,3 +168,4 @@ if __name__ == "__main__":
     log_scrape_event("popular_videos", credits_used=3, records_saved=50, duration=30.2)
     log_auth_event("login", user_id=1, ip_address="127.0.0.1")
     log_export_event("csv", rows_exported=100, user_id=1)
+    log_audit_event("admin_action", user_id=1, resource="system_config", ip_address="127.0.0.1")
