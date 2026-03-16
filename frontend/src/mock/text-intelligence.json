@@ -1,0 +1,59 @@
+{
+  "keywords": [
+    { "rank": 1, "word": "viral", "count": 89, "percentage": 8.2 },
+    { "rank": 2, "word": "follow", "count": 76, "percentage": 7.0 },
+    { "rank": 3, "word": "trick", "count": 68, "percentage": 6.3 },
+    { "rank": 4, "word": "wait", "count": 61, "percentage": 5.6 },
+    { "rank": 5, "word": "insane", "count": 54, "percentage": 5.0 },
+    { "rank": 6, "word": "secret", "count": 48, "percentage": 4.4 },
+    { "rank": 7, "word": "tips", "count": 44, "percentage": 4.1 },
+    { "rank": 8, "word": "POV", "count": 41, "percentage": 3.8 },
+    { "rank": 9, "word": "hack", "count": 38, "percentage": 3.5 },
+    { "rank": 10, "word": "nobody", "count": 35, "percentage": 3.2 },
+    { "rank": 11, "word": "tried", "count": 32, "percentage": 2.9 },
+    { "rank": 12, "word": "works", "count": 29, "percentage": 2.7 },
+    { "rank": 13, "word": "obsessed", "count": 26, "percentage": 2.4 },
+    { "rank": 14, "word": "changed", "count": 24, "percentage": 2.2 },
+    { "rank": 15, "word": "literally", "count": 22, "percentage": 2.0 }
+  ],
+  "hashtags": [
+    { "rank": 1, "hashtag": "#fyp", "video_count": 8400000 },
+    { "rank": 2, "hashtag": "#viral", "video_count": 5200000 },
+    { "rank": 3, "hashtag": "#trending", "video_count": 3800000 },
+    { "rank": 4, "hashtag": "#foryoupage", "video_count": 3100000 },
+    { "rank": 5, "hashtag": "#LearnOnTikTok", "video_count": 2700000 },
+    { "rank": 6, "hashtag": "#CapCut", "video_count": 2200000 },
+    { "rank": 7, "hashtag": "#comedy", "video_count": 1900000 },
+    { "rank": 8, "hashtag": "#dance", "video_count": 1700000 },
+    { "rank": 9, "hashtag": "#food", "video_count": 1400000 },
+    { "rank": 10, "hashtag": "#fitness", "video_count": 1100000 }
+  ],
+  "bigrams": [
+    { "rank": 1, "phrase": "wait for it", "count": 34 },
+    { "rank": 2, "phrase": "follow for more", "count": 29 },
+    { "rank": 3, "phrase": "nobody talks about", "count": 24 },
+    { "rank": 4, "phrase": "you need this", "count": 21 },
+    { "rank": 5, "phrase": "comment below", "count": 18 },
+    { "rank": 6, "phrase": "life changing hack", "count": 16 },
+    { "rank": 7, "phrase": "share this now", "count": 14 },
+    { "rank": 8, "phrase": "I tried this", "count": 12 }
+  ],
+  "word_cloud_data": [
+    { "text": "viral", "value": 89 },
+    { "text": "follow", "value": 76 },
+    { "text": "trick", "value": 68 },
+    { "text": "wait", "value": 61 },
+    { "text": "insane", "value": 54 },
+    { "text": "secret", "value": 48 },
+    { "text": "tips", "value": 44 },
+    { "text": "POV", "value": 41 },
+    { "text": "hack", "value": 38 },
+    { "text": "nobody", "value": 35 },
+    { "text": "tried", "value": 32 },
+    { "text": "works", "value": 29 },
+    { "text": "obsessed", "value": 26 },
+    { "text": "literally", "value": 22 },
+    { "text": "changed", "value": 19 }
+  ]
+}
+

@@ -1,0 +1,55 @@
+{
+  "weekly_summary": {
+    "total_videos": 120,
+    "total_creators": 15,
+    "avg_engagement_rate": 6.4,
+    "best_post_hour": 20,
+    "best_post_day": "Wednesday",
+    "total_views": 48500000,
+    "top_hashtag": "#fyp",
+    "top_creator": "@techwithtim"
+  },
+  "daily_post_counts": [
+    { "date": "Mon", "posts": 14, "avg_views": 820000 },
+    { "date": "Tue", "posts": 18, "avg_views": 1100000 },
+    { "date": "Wed", "posts": 22, "avg_views": 2400000 },
+    { "date": "Thu", "posts": 20, "avg_views": 2100000 },
+    { "date": "Fri", "posts": 17, "avg_views": 1600000 },
+    { "date": "Sat", "posts": 16, "avg_views": 900000 },
+    { "date": "Sun", "posts": 13, "avg_views": 750000 }
+  ],
+  "top_hashtags": [
+    { "hashtag": "#fyp", "video_count": 8400000 },
+    { "hashtag": "#viral", "video_count": 5200000 },
+    { "hashtag": "#trending", "video_count": 3800000 },
+    { "hashtag": "#foryoupage", "video_count": 3100000 },
+    { "hashtag": "#LearnOnTikTok", "video_count": 2700000 },
+    { "hashtag": "#CapCut", "video_count": 2200000 },
+    { "hashtag": "#comedy", "video_count": 1900000 },
+    { "hashtag": "#dance", "video_count": 1700000 },
+    { "hashtag": "#food", "video_count": 1400000 },
+    { "hashtag": "#fitness", "video_count": 1100000 }
+  ],
+  "top_keywords": [
+    { "word": "viral", "count": 89 },
+    { "word": "follow", "count": 76 },
+    { "word": "trick", "count": 68 },
+    { "word": "wait", "count": 61 },
+    { "word": "insane", "count": 54 },
+    { "word": "secret", "count": 48 },
+    { "word": "tips", "count": 44 },
+    { "word": "POV", "count": 41 },
+    { "word": "hack", "count": 38 },
+    { "word": "nobody", "count": 35 }
+  ],
+  "trending_songs": [
+    { "title": "Espresso", "artist": "Sabrina Carpenter", "usage_count": 284000 },
+    { "title": "Die With A Smile", "artist": "Lady Gaga", "usage_count": 198000 },
+    { "title": "APT.", "artist": "ROSÉ & Bruno Mars", "usage_count": 176000 },
+    { "title": "Bad Guy", "artist": "Billie Eilish", "usage_count": 154000 },
+    { "title": "Flowers", "artist": "Miley Cyrus", "usage_count": 132000 }
+  ],
+  "last_scrape": "2025-01-13T06:00:00",
+  "scrape_records": 487
+}
+

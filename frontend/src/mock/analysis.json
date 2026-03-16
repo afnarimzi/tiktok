@@ -1,0 +1,113 @@
+{
+  "best_post_heatmap": [
+    {
+      "day": "Monday",
+      "hours": [
+        120000, 80000, 40000, 20000, 15000, 30000,
+        180000, 420000, 580000, 640000, 700000, 750000,
+        820000, 860000, 790000, 740000, 810000, 920000,
+        1100000, 1400000, 1800000, 1600000, 1200000, 800000
+      ]
+    },
+    {
+      "day": "Tuesday",
+      "hours": [
+        130000, 90000, 45000, 22000, 16000, 32000,
+        190000, 440000, 600000, 660000, 720000, 780000,
+        850000, 880000, 810000, 760000, 830000, 940000,
+        1150000, 1500000, 1900000, 1700000, 1300000, 850000
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "hours": [
+        140000, 95000, 50000, 24000, 18000, 35000,
+        200000, 460000, 620000, 680000, 740000, 800000,
+        870000, 900000, 830000, 780000, 870000, 980000,
+        1200000, 1600000, 2400000, 2100000, 1500000, 900000
+      ]
+    },
+    {
+      "day": "Thursday",
+      "hours": [
+        135000, 92000, 48000, 23000, 17000, 33000,
+        195000, 450000, 610000, 670000, 730000, 790000,
+        860000, 890000, 820000, 770000, 850000, 960000,
+        1180000, 1550000, 2100000, 1900000, 1400000, 880000
+      ]
+    },
+    {
+      "day": "Friday",
+      "hours": [
+        125000, 85000, 43000, 21000, 16000, 31000,
+        185000, 430000, 590000, 650000, 710000, 760000,
+        830000, 870000, 800000, 750000, 820000, 930000,
+        1120000, 1450000, 1850000, 1650000, 1250000, 820000
+      ]
+    },
+    {
+      "day": "Saturday",
+      "hours": [
+        100000, 70000, 38000, 18000, 14000, 28000,
+        160000, 380000, 520000, 580000, 640000, 700000,
+        760000, 800000, 740000, 700000, 760000, 860000,
+        1020000, 1300000, 1600000, 1450000, 1100000, 720000
+      ]
+    },
+    {
+      "day": "Sunday",
+      "hours": [
+        95000, 65000, 35000, 17000, 13000, 26000,
+        150000, 360000, 490000, 550000, 610000, 670000,
+        720000, 760000, 700000, 660000, 720000, 820000,
+        960000, 1220000, 1500000, 1360000, 1040000, 680000
+      ]
+    }
+  ],
+  "engagement_trends": [
+    { "date": "Mon", "avg_engagement": 5.8, "avg_likes": 84000,
+      "avg_views": 1400000, "avg_comments": 920 },
+    { "date": "Tue", "avg_engagement": 6.1, "avg_likes": 96000,
+      "avg_views": 1600000, "avg_comments": 1050 },
+    { "date": "Wed", "avg_engagement": 6.9, "avg_likes": 124000,
+      "avg_views": 1800000, "avg_comments": 1340 },
+    { "date": "Thu", "avg_engagement": 6.6, "avg_likes": 118000,
+      "avg_views": 1750000, "avg_comments": 1280 },
+    { "date": "Fri", "avg_engagement": 6.2, "avg_likes": 102000,
+      "avg_views": 1650000, "avg_comments": 1100 },
+    { "date": "Sat", "avg_engagement": 5.6, "avg_likes": 88000,
+      "avg_views": 1560000, "avg_comments": 950 },
+    { "date": "Sun", "avg_engagement": 5.4, "avg_likes": 82000,
+      "avg_views": 1480000, "avg_comments": 880 }
+  ],
+  "creator_leaderboard": [
+    { "rank": 1, "handle": "@techwithtim", "followers": 4800000,
+      "avg_views": 2400000, "engagement_rate": 6.8, "videos": 12 },
+    { "rank": 2, "handle": "@foodie_hacks", "followers": 2100000,
+      "avg_views": 1800000, "engagement_rate": 6.4, "videos": 9 },
+    { "rank": 3, "handle": "@fitnessguru", "followers": 3400000,
+      "avg_views": 1600000, "engagement_rate": 6.3, "videos": 11 },
+    { "rank": 4, "handle": "@travelbug", "followers": 1800000,
+      "avg_views": 1400000, "engagement_rate": 6.2, "videos": 7 },
+    { "rank": 5, "handle": "@fashionista", "followers": 2900000,
+      "avg_views": 1300000, "engagement_rate": 6.0, "videos": 10 }
+  ],
+  "content_volume_scatter": [
+    { "handle": "@techwithtim", "post_count": 12, "engagement_rate": 6.8 },
+    { "handle": "@foodie_hacks", "post_count": 9, "engagement_rate": 6.4 },
+    { "handle": "@fitnessguru", "post_count": 11, "engagement_rate": 6.3 },
+    { "handle": "@travelbug", "post_count": 7, "engagement_rate": 6.2 },
+    { "handle": "@fashionista", "post_count": 10, "engagement_rate": 6.0 },
+    { "handle": "@comedyking", "post_count": 18, "engagement_rate": 4.9 },
+    { "handle": "@dancequeen", "post_count": 14, "engagement_rate": 5.8 }
+  ],
+  "top_posting_slots": [
+    { "day": "Wednesday", "hour": 20, "avg_views": 2400000,
+      "label": "Wed 8 PM" },
+    { "day": "Thursday", "hour": 20, "avg_views": 2100000,
+      "label": "Thu 8 PM" },
+    { "day": "Wednesday", "hour": 21, "avg_views": 1900000,
+      "label": "Wed 9 PM" }
+  ]
+}
+

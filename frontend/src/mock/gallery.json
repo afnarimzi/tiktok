@@ -1,0 +1,174 @@
+{
+  "videos": [
+    {
+      "video_id": "v001",
+      "author_handle": "@techwithtim",
+      "description": "The one setting nobody tells you about on your iPhone #tech #apple",
+      "likes": 284000,
+      "views": 4200000,
+      "comments": 3200,
+      "shares": 18000,
+      "posted_at": "2025-01-10T20:14:00",
+      "thumbnail_local_path": "https://picsum.photos/seed/v001/300/400",
+      "engagement_rate": 6.8,
+      "content_category": "tech"
+    },
+    {
+      "video_id": "v002",
+      "author_handle": "@foodie_hacks",
+      "description": "This pasta trick changed everything wait for it #food #cooking",
+      "likes": 198000,
+      "views": 3100000,
+      "comments": 2100,
+      "shares": 12000,
+      "posted_at": "2025-01-11T19:30:00",
+      "thumbnail_local_path": "https://picsum.photos/seed/v002/300/400",
+      "engagement_rate": 6.4,
+      "content_category": "food"
+    },
+    {
+      "video_id": "v003",
+      "author_handle": "@fitnessguru",
+      "description": "POV: you did this workout for 30 days straight #fitness #gym",
+      "likes": 176000,
+      "views": 2800000,
+      "comments": 1800,
+      "shares": 9400,
+      "posted_at": "2025-01-09T21:00:00",
+      "thumbnail_local_path": "https://picsum.photos/seed/v003/300/400",
+      "engagement_rate": 6.3,
+      "content_category": "fitness"
+    },
+    {
+      "video_id": "v004",
+      "author_handle": "@travelbug",
+      "description": "No one talks about this hidden beach in Bali #travel #bali",
+      "likes": 154000,
+      "views": 2500000,
+      "comments": 1400,
+      "shares": 8800,
+      "posted_at": "2025-01-12T18:45:00",
+      "thumbnail_local_path": "https://picsum.photos/seed/v004/300/400",
+      "engagement_rate": 6.2,
+      "content_category": "travel"
+    },
+    {
+      "video_id": "v005",
+      "author_handle": "@fashionista",
+      "description": "Outfit formula that works every single time #fashion #ootd",
+      "likes": 132000,
+      "views": 2200000,
+      "comments": 980,
+      "shares": 7200,
+      "posted_at": "2025-01-08T20:30:00",
+      "thumbnail_local_path": "https://picsum.photos/seed/v005/300/400",
+      "engagement_rate": 6.0,
+      "content_category": "fashion"
+    },
+    {
+      "video_id": "v006",
+      "author_handle": "@comedyking",
+      "description": "My boss vs me on a Monday morning #comedy #relatable",
+      "likes": 118000,
+      "views": 2800000,
+      "comments": 4200,
+      "shares": 15000,
+      "posted_at": "2025-01-13T09:00:00",
+      "thumbnail_local_path": "https://picsum.photos/seed/v006/300/400",
+      "engagement_rate": 4.9,
+      "content_category": "comedy"
+    },
+    {
+      "video_id": "v007",
+      "author_handle": "@techwithtim",
+      "description": "Android trick that blew my mind #android #tech",
+      "likes": 94000,
+      "views": 1800000,
+      "comments": 1100,
+      "shares": 5400,
+      "posted_at": "2025-01-11T21:15:00",
+      "thumbnail_local_path": "https://picsum.photos/seed/v007/300/400",
+      "engagement_rate": 5.6,
+      "content_category": "tech"
+    },
+    {
+      "video_id": "v008",
+      "author_handle": "@dancequeen",
+      "description": "Learned this in one hour — you can too #dance #tutorial",
+      "likes": 88000,
+      "views": 1600000,
+      "comments": 890,
+      "shares": 4800,
+      "posted_at": "2025-01-10T19:00:00",
+      "thumbnail_local_path": "https://picsum.photos/seed/v008/300/400",
+      "engagement_rate": 5.8,
+      "content_category": "dance"
+    }
+  ],
+  "creators": [
+    {
+      "handle": "@techwithtim",
+      "display_name": "Tech With Tim",
+      "follower_count": 4800000,
+      "following_count": 312,
+      "likes_count": 48000000,
+      "video_count": 890,
+      "bio": "Making tech simple. New videos every week.",
+      "avatar_local_path": "https://picsum.photos/seed/c001/100/100",
+      "avg_engagement_rate": 6.8,
+      "verified": true
+    },
+    {
+      "handle": "@foodie_hacks",
+      "display_name": "Foodie Hacks",
+      "follower_count": 2100000,
+      "following_count": 540,
+      "likes_count": 18000000,
+      "video_count": 430,
+      "bio": "Cooking tricks your mom never taught you.",
+      "avatar_local_path": "https://picsum.photos/seed/c002/100/100",
+      "avg_engagement_rate": 6.4,
+      "verified": false
+    },
+    {
+      "handle": "@fitnessguru",
+      "display_name": "FitnessGuru",
+      "follower_count": 3400000,
+      "following_count": 210,
+      "likes_count": 32000000,
+      "video_count": 670,
+      "bio": "Your daily fitness motivation. No excuses.",
+      "avatar_local_path": "https://picsum.photos/seed/c003/100/100",
+      "avg_engagement_rate": 6.3,
+      "verified": true
+    },
+    {
+      "handle": "@travelbug",
+      "display_name": "Travel Bug",
+      "follower_count": 1800000,
+      "following_count": 890,
+      "likes_count": 14000000,
+      "video_count": 320,
+      "bio": "Hidden gems around the world.",
+      "avatar_local_path": "https://picsum.photos/seed/c004/100/100",
+      "avg_engagement_rate": 6.2,
+      "verified": false
+    },
+    {
+      "handle": "@fashionista",
+      "display_name": "The Fashionista",
+      "follower_count": 2900000,
+      "following_count": 124,
+      "likes_count": 26000000,
+      "video_count": 510,
+      "bio": "Style advice for real people.",
+      "avatar_local_path": "https://picsum.photos/seed/c005/100/100",
+      "avg_engagement_rate": 6.0,
+      "verified": true
+    }
+  ],
+  "total_videos": 120,
+  "total_pages": 15,
+  "current_page": 1
+}
+
