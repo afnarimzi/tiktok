@@ -71,7 +71,7 @@ class TikTokScraper:
     
     async def make_api_call(self, endpoint: str, params: Dict = None) -> Optional[Dict]:
         """Make API call with error handling and credit tracking"""
-        if self.credits_remaining < 5:
+        if self.credits_remaining < 15:
             logger.warning("Insufficient credits remaining, stopping scrape")
             return None
         
@@ -194,7 +194,7 @@ class TikTokScraper:
         profiles = []
         
         for handle in handles[:10]:  # Limit to top 10 to manage credits
-            if self.credits_remaining < 5:
+            if self.credits_remaining < 15:
                 break
             
             data = await self.make_api_call("/v1/tiktok/profile", {"handle": handle})
@@ -210,7 +210,7 @@ class TikTokScraper:
         all_posts = []
         
         for handle in handles[:10]:  # Same 10 creators
-            if self.credits_remaining < 5:
+            if self.credits_remaining < 15:
                 break
             
             data = await self.make_api_call("/v1/tiktok/user/posts", {"handle": handle})
@@ -227,7 +227,7 @@ class TikTokScraper:
         transcripts = []
         
         for url in video_urls[:40]:  # Limit to top 40 most-viewed
-            if self.credits_remaining < 5:
+            if self.credits_remaining < 15:
                 break
             
             data = await self.make_api_call("/v1/tiktok/video/transcript", {"url": url})

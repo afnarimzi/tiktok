@@ -259,231 +259,7 @@ async def get_current_user_info(request: Request, current_user: User = Depends(g
         created_at=current_user.created_at,
         last_login=current_user.last_login
     )
-import os
-import time
-from datetime import datetime, timedelta
-from typing import Dict, Any, List, Optional
-from fastapi import FastAPI, Depends, HTTPException, status, Request
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import JSONResponse
-from sqlalchemy.orm import Session
-from dotenv import load_dotenv
 
-# Import our modules
-from database import get_db, create_tables
-from models import User, Profile, Transcript, TrendingHashtag, TrendingSong, ScrapeJob, AuditLog
-from auth import (
-    AuthManager, LoginRequest, LoginResponse, UserResponse,
-    get_current_user, get_admin_user, get_analyst_or_admin, get_any_authenticated_user,
-    create_demo_users
-)
-from logger import logger, log_api_request, log_auth_event
-from scheduler import start_scheduler, stop_scheduler, get_scheduler_status, trigger_manual_scrape
-
-load_dotenv()
-
-# Create FastAPI app
-app = FastAPI(
-    title="TikTok Analytics Dashboard API",
-    description="Enterprise-grade TikTok analytics and business intelligence",
-    version="1.0.0",
-    docs_url="/docs",
-    redoc_url="/redoc"
-)
-
-# CORS configuration
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[os.getenv("CORS_ORIGIN", "http://localhost:5173")],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-# Static files for images
-app.mount("/static", StaticFiles(directory="static"), name="static")
-
-# Middleware for request logging
-@app.middleware("http")
-async def log_requests(request: Request, call_next):
-    start_time = time.time()
-    
-    response = await call_next(request)
-    
-    duration = time.time() - start_time
-    
-    # Log API request
-    log_api_request(
-        method=request.method,
-        path=str(request.url.path),
-        ip_address=request.client.host if request.client else None,
-        duration=duration,
-        status_code=response.status_code
-    )
-    
-    return response
-
-# Global exception handlers
-@app.exception_handler(404)
-async def not_found_handler(request: Request, exc):
-    return JSONResponse(
-        status_code=404,
-        content={
-            "error": "not found",
-            "path": str(request.url.path),
-            "timestamp": datetime.utcnow().isoformat()
-        }
-    )
-
-@app.exception_handler(422)
-async def validation_error_handler(request: Request, exc):
-    return JSONResponse(
-        status_code=422,
-        content={
-            "error": "validation error",
-            "details": str(exc),
-            "timestamp": datetime.utcnow().isoformat()
-        }
-    )
-
-@app.exception_handler(500)
-async def internal_error_handler(request: Request, exc):
-    return JSONResponse(
-        status_code=500,
-        content={
-            "error": "internal server error",
-            "request_id": f"req_{int(time.time())}",
-            "timestamp": datetime.utcnow().isoformat()
-        }
-    )
-
-# ==================== STARTUP EVENTS ====================
-
-@app.on_event("startup")
-async def startup_event():
-    """Initialize database and create demo users"""
-    logger.info("Starting TikTok Analytics Dashboard API")
-    
-    # Create database tables
-    create_tables()
-    
-    # Create demo users
-    db = next(get_db())
-    create_demo_users(db)
-    db.close()
-    
-    # Start scheduler
-    start_scheduler()
-    
-    logger.info("✅ API startup complete")
-
-@app.on_event("shutdown")
-async def shutdown_event():
-    """Cleanup on shutdown"""
-    stop_scheduler()
-    logger.info("API shutdown complete")
-
-# ==================== HEALTH CHECK ====================
-
-@app.get("/health")
-@limiter.limit("30/minute")
-async def health_check(request: Request, db: Session = Depends(get_db)):
-    """Public health check endpoint"""
-    try:
-        # Check database connection
-        from sqlalchemy import text
-        db.execute(text("SELECT 1"))
-        
-        # Get record counts
-        profile_count = db.query(Profile).count()
-        transcript_count = db.query(Transcript).count()
-        hashtag_count = db.query(TrendingHashtag).count()
-        
-        # Get last scrape info
-        last_scrape = db.query(ScrapeJob).order_by(ScrapeJob.completed_at.desc()).first()
-        
-        # Get scheduler status
-        scheduler_status = get_scheduler_status()
-        
-        return {
-            "status": "healthy",
-            "database": "connected",
-            "db_record_counts": {
-                "profiles": profile_count,
-                "transcripts": transcript_count,
-                "hashtags": hashtag_count
-            },
-            "images_cached": 0,  # Will be updated when image cache is integrated
-            "last_scrape": last_scrape.completed_at.isoformat() if last_scrape and last_scrape.completed_at else None,
-            "credits_remaining": "N/A",  # Will be updated when scraper is integrated
-            "scheduler_status": scheduler_status.get("running", False),
-            "version": "1.0.0",
-            "timestamp": datetime.utcnow().isoformat()
-        }
-    except Exception as e:
-        logger.error(f"Health check failed: {e}")
-        return JSONResponse(
-            status_code=503,
-            content={
-                "status": "unhealthy",
-                "error": str(e),
-                "timestamp": datetime.utcnow().isoformat()
-            }
-        )
-
-# ==================== AUTHENTICATION ROUTES ====================
-
-@app.post("/auth/login", response_model=LoginResponse)
-async def login(login_data: LoginRequest, db: Session = Depends(get_db)):
-    """User login endpoint"""
-    user = AuthManager.authenticate_user(db, login_data.email, login_data.password)
-    
-    if not user:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect email or password"
-        )
-    
-    # Create access token
-    access_token = AuthManager.create_access_token(
-        data={"sub": user.email, "role": user.role}
-    )
-    
-    return LoginResponse(
-        access_token=access_token,
-        token_type="bearer",
-        user={
-            "id": user.id,
-            "email": user.email,
-            "role": user.role,
-            "is_active": user.is_active
-        }
-    )
-
-@app.post("/auth/refresh")
-async def refresh_token(current_user: User = Depends(get_current_user)):
-    """Refresh JWT token"""
-    access_token = AuthManager.create_access_token(
-        data={"sub": current_user.email, "role": current_user.role}
-    )
-    
-    return {
-        "access_token": access_token,
-        "token_type": "bearer"
-    }
-
-@app.get("/auth/me", response_model=UserResponse)
-async def get_current_user_info(current_user: User = Depends(get_current_user)):
-    """Get current user information"""
-    return UserResponse(
-        id=current_user.id,
-        email=current_user.email,
-        role=current_user.role,
-        is_active=current_user.is_active,
-        created_at=current_user.created_at,
-        last_login=current_user.last_login
-    )
 
 # ==================== ADMIN ROUTES ====================
 
@@ -671,6 +447,27 @@ async def get_overview_data(
             TrendingSong.usage_count.desc()
         ).limit(10).all()
         
+        # Get engagement trends for timeline chart
+        transcripts_with_dates = db.query(Transcript).filter(Transcript.posted_at.isnot(None)).order_by(Transcript.posted_at.asc()).all()
+        from collections import defaultdict
+        daily_data = defaultdict(list)
+        for t in transcripts_with_dates:
+            date_key = t.posted_at.strftime('%a')  # Mon, Tue etc
+            daily_data[date_key].append(t)
+        
+        engagement_trends = []
+        day_order = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+        for day in day_order:
+            if day in daily_data:
+                day_t = daily_data[day]
+                engagement_trends.append({
+                    "date": day,
+                    "post_count": len(day_t),
+                    "avg_views": int(sum(t.views for t in day_t) / len(day_t)),
+                    "avg_likes": int(sum(t.likes for t in day_t) / len(day_t)),
+                    "avg_engagement": round(sum(t.engagement_rate for t in day_t) / len(day_t), 2)
+                })
+        
         return {
             "summary": {
                 "total_videos": summary['total_videos'],
@@ -696,7 +493,7 @@ async def get_overview_data(
                 }
                 for song in trending_songs
             ],
-            "engagement_trends": [],  # Will be populated by analysis.py
+            "engagement_trends": engagement_trends,
             "last_updated": datetime.utcnow().isoformat()
         }
     except Exception as e:
