@@ -5,6 +5,9 @@ import overviewMock from '../mock/overview.json'
 import galleryMock from '../mock/gallery.json'
 import analysisMock from '../mock/analysis.json'
 
+// Configure axios base URL for backend API
+axios.defaults.baseURL = 'http://localhost:8000'
+
 const MOCK_MODE = false
 
 // ← ADD THIS — attaches JWT token to every axios request automatically

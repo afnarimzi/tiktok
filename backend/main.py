@@ -9,7 +9,7 @@ from typing import Dict, Any, List, Optional
 from fastapi import FastAPI, Depends, HTTPException, status, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
 from sqlalchemy.orm import Session
 from dotenv import load_dotenv
 from slowapi import Limiter, _rate_limit_exceeded_handler
@@ -50,14 +50,43 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 # CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[os.getenv("CORS_ORIGIN", "http://localhost:5173")],
+    allow_origins=[os.getenv("CORS_ORIGIN", "http://localhost:5174"), "http://localhost:5173", "http://localhost:5174"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Static files for images
-app.mount("/static", StaticFiles(directory="static"), name="static")
+# Static files for images with proper MIME types
+@app.get("/static/images/{filename}")
+async def serve_image(filename: str):
+    """Serve images with correct MIME type"""
+    import os
+    import mimetypes
+    
+    file_path = os.path.join("static", "images", filename)
+    
+    if not os.path.exists(file_path):
+        raise HTTPException(status_code=404, detail="Image not found")
+    
+    # Determine the correct MIME type based on file content
+    if filename.startswith('profile_'):
+        # Profile images are JPEG
+        media_type = "image/jpeg"
+    elif filename.startswith('video_'):
+        # Video thumbnails are HEIF - serve as JPEG for browser compatibility
+        # Most modern browsers can handle HEIF if served with correct MIME type
+        media_type = "image/heif"
+        # Fallback to JPEG MIME type for better browser support
+        media_type = "image/jpeg"
+    else:
+        media_type, _ = mimetypes.guess_type(file_path)
+        if not media_type:
+            media_type = "image/jpeg"
+    
+    return FileResponse(file_path, media_type=media_type)
+
+# Mount static files for other assets (but not images)
+# app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # Middleware for request logging and audit
 @app.middleware("http")
@@ -468,6 +497,12 @@ async def get_overview_data(
                     "avg_engagement": round(sum(t.engagement_rate for t in day_t) / len(day_t), 2)
                 })
         
+        # Get most used words
+        transcripts = db.query(Transcript).filter(
+            Transcript.transcript_text.isnot(None)
+        ).limit(100).all()
+        most_used_words = analytics.extract_keywords(transcripts, limit=10)
+        
         return {
             "summary": {
                 "total_videos": summary['total_videos'],
@@ -493,6 +528,7 @@ async def get_overview_data(
                 }
                 for song in trending_songs
             ],
+            "most_used_words": most_used_words,
             "engagement_trends": engagement_trends,
             "last_updated": datetime.utcnow().isoformat()
         }
@@ -553,7 +589,7 @@ async def get_gallery_data(
                     "follower_count": profile.follower_count,
                     "video_count": profile.video_count,
                     "verified": profile.verified,
-                    "avatar_local_path": profile.avatar_local_path,
+                    "avatar_url": f"http://localhost:8000{profile.avatar_local_path}" if profile.avatar_local_path else None,
                     "bio": profile.bio
                 }
                 for profile in profiles
@@ -569,6 +605,7 @@ async def get_gallery_data(
                     "likes": transcript.likes,
                     "views": transcript.views,
                     "engagement_rate": transcript.engagement_rate,
+                    "thumbnail_url": f"http://localhost:8000{transcript.thumbnail_local_path}" if transcript.thumbnail_local_path else None,
                     "posted_at": transcript.posted_at.isoformat() if transcript.posted_at else None
                 }
                 for transcript in transcripts

@@ -12,7 +12,7 @@ export function CreatorCard({ creator }) {
     follower_count,
     video_count,
     avg_engagement_rate,
-    avatar_local_path,
+    avatar_url,
     verified
   } = creator
 
@@ -28,8 +28,8 @@ export function CreatorCard({ creator }) {
     >
       <div className="mb-3 flex items-center gap-3">
         <div className="relative h-10 w-10 overflow-hidden rounded-full bg-slate-200 text-sm font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-          {avatar_local_path ? (
-            <img src={avatar_local_path} alt={handle} className="h-full w-full object-cover" />
+          {avatar_url ? (
+            <img src={avatar_url} alt={handle} className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full w-full items-center justify-center">{initial}</div>
           )}

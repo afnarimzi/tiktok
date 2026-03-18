@@ -9,7 +9,7 @@ export function VideoCard({ video }) {
   if (!video) return null
 
   const {
-    thumbnail_local_path,
+    thumbnail_url,
     author_handle,
     description,
     views,
@@ -18,6 +18,14 @@ export function VideoCard({ video }) {
     engagement_rate,
     posted_at
   } = video
+
+  // Debug logging
+  console.log('VideoCard rendering:', {
+    video_id: video.video_id,
+    thumbnail_url,
+    author_handle,
+    imgError
+  });
 
   let engagementLabel = 'Low'
   let badgeClass =
@@ -41,11 +49,17 @@ export function VideoCard({ video }) {
       )}
     >
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
-        {!imgError && thumbnail_local_path ? (
+        {!imgError && thumbnail_url ? (
           <img
-            src={thumbnail_local_path}
+            src={thumbnail_url}
             alt={description ?? author_handle}
-            onError={() => setImgError(true)}
+            onError={() => {
+              console.error('Image failed to load:', thumbnail_url);
+              setImgError(true);
+            }}
+            onLoad={() => {
+              console.log('Image loaded successfully:', thumbnail_url);
+            }}
             className="h-full w-full object-cover transition-transform duration-200 ease-in-out group-hover:scale-105"
           />
         ) : (

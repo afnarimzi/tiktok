@@ -42,6 +42,13 @@ wheels/
 *.log
 logs/
 
+# Static files (images, cache)
+backend/static/images/
+static/images/
+
+# Cache files
+backend/__pycache__/
+
 # IDE files
 .vscode/
 .idea/

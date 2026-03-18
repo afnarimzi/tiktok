@@ -93,7 +93,7 @@ class ScrapingScheduler:
     async def _async_scrape(self):
         """Async wrapper for scraper"""
         async with TikTokScraper() as scraper:
-            await scraper.run_comprehensive_scrape()
+            await scraper.run_enhanced_scrape()
     
     def trigger_manual_scrape(self) -> dict:
         """Trigger manual scrape immediately"""
